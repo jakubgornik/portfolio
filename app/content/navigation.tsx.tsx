@@ -13,40 +13,26 @@ import { NavigationItem } from "../components/navigation-item";
 
 export const Navigation = () => {
   const [isMobileMenuActive, setIsMobileMenuActive] = useState(false);
-  const [animation, setAnimation] = useState("closed");
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.navigation",
   });
 
   const mobileViewHandler = () => {
-    setAnimation("moving");
-    setTimeout(() => {
-      setAnimation(animation === "closed" ? "open" : "closed");
-    }, 300);
-
     setIsMobileMenuActive((prev) => !prev);
   };
 
-  const handleScrollLock = () => {
-    isMobileMenuActive
-      ? (document.body.style.overflow = "hidden")
-      : (document.body.style.overflow = "auto");
-  };
-
-  const handleResize = () => {
-    if (window.innerWidth > 640) {
-      document.body.style.overflow = "auto";
-    } else {
-      handleScrollLock();
-    }
-  };
-
   useEffect(() => {
-    handleScrollLock();
-    window.addEventListener("resize", handleResize);
-
+    if (!isMobileMenuActive) return;
+    const mobile = window.matchMedia("(max-width: 639px)");
+    const previous = document.body.style.overflow;
+    const syncScroll = () => {
+      document.body.style.overflow = mobile.matches ? "hidden" : previous;
+    };
+    syncScroll();
+    mobile.addEventListener("change", syncScroll);
     return () => {
-      window.removeEventListener("resize", handleResize);
+      mobile.removeEventListener("change", syncScroll);
+      document.body.style.overflow = previous;
     };
   }, [isMobileMenuActive]);
 
@@ -54,7 +40,7 @@ export const Navigation = () => {
     <>
       <nav className="fixed z-[999] mt-8 hidden w-full items-center justify-center font-semibold sm:flex">
         <LanguageSwitcher />
-        <ul className="bg-dark/60 flex h-12 items-center justify-around rounded-xl px-2 text-[14px] shadow-lg backdrop-blur-lg lg:h-16">
+        <ul className="flex h-12 items-center justify-around rounded-xl bg-dark/60 px-2 text-[14px] shadow-lg backdrop-blur-lg lg:h-16">
           {navigationLinks.map((el) => (
             <NavigationItem
               variant="desktop"
@@ -65,12 +51,12 @@ export const Navigation = () => {
         </ul>
         <ButtonResume />
       </nav>
-      <nav className="border-b-dark bg-lighterdark fixed z-[999] flex w-full items-center justify-between border-b px-[2rem] py-5 shadow-lg backdrop-blur-lg sm:hidden sm:px-[2rem] md:px-[3rem] lg:px-[4rem]">
-        <span className="cursor-pointer text-[28px] font-bold text-yellowishWhite duration-300 hover:text-yellowishWhite/50">
+      <nav className="fixed z-[999] flex w-full items-center justify-between border-b border-b-dark bg-lighterdark px-[2rem] py-5 shadow-lg backdrop-blur-lg sm:hidden sm:px-[2rem] md:px-[3rem] lg:px-[4rem]">
+        <span className="cursor-pointer text-[28px] font-bold text-yellowishWhite hover:text-yellowishWhite/50">
           {t("logo")}
         </span>
         <div onClick={mobileViewHandler} className="cursor-pointer">
-          <HamburgerMenu animation={animation} />
+          <HamburgerMenu open={isMobileMenuActive} />
         </div>
       </nav>
 
@@ -83,7 +69,7 @@ export const Navigation = () => {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ ease: "easeInOut", duration: 0.2 }}
-            className="border-l-dark bg-lighterdark fixed right-0 top-0 z-[100] h-screen w-[55%] border-l shadow-lg backdrop-blur-lg sm:hidden"
+            className="fixed right-0 top-0 z-[100] h-screen w-[55%] border-l border-l-dark bg-lighterdark shadow-lg backdrop-blur-lg sm:hidden"
           >
             <div className="flex h-full w-full flex-col items-center justify-center gap-12">
               <ul className="flex max-h-[250px] flex-col gap-4 overflow-y-auto">
@@ -116,7 +102,7 @@ export const Navigation = () => {
           key="overlay"
           id="overlay"
           onClick={mobileViewHandler}
-          className="bg-dark/80 fixed left-0 top-0 z-[99] h-screen w-screen cursor-pointer backdrop-blur-sm sm:hidden"
+          className="fixed left-0 top-0 z-[99] h-screen w-screen cursor-pointer bg-dark/80 backdrop-blur-sm sm:hidden"
         />
       )}
     </>

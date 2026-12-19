@@ -5,8 +5,8 @@
     "sections": {
         "contact": {
             "title": "Kontakt",
-            "description1": "Jeśli szukasz dewelopera do swojego zespołu, chcesz porozmawiać o współpracy albo po prostu się skontaktować - napisz do mnie.",
-            "description2": "Możesz wysłać mi wiadomość e-mail, korzystając z przycisku poniżej. Postaram się odpowiedzieć tak szybko, jak to możliwe."
+            "lead": "Stwórzmy",
+            "closing": "coś razem."
         },
         "home": {
             "greeting": "Cześć, mam na imię",
@@ -45,7 +45,6 @@
             },
             "stackTitle": "Technologie, z którymi pracuję",
             "filters": {
-                "all": "Wszystko",
                 "frontend": "Frontend",
                 "backend": "Backend",
                 "testing": "Testing",

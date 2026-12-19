@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { experienceCards, SectionName } from "../utils/data";
 import { cardVariants, fadeUpVariants } from "../utils/animationVariants";
 import { useSectionInView } from "../hooks/use-section-in-view";
-import { SectionHeader } from "../components/section-header";
+import { HeadlineReveal, SectionHeader } from "../components/section-header";
 
 export interface CardData {
   id: number;
@@ -41,12 +41,9 @@ const CardContent = ({ card }: CardProp) => {
       >
         {t(`${card.tKey}.timeRange`)}
       </motion.p>
-      <motion.h3
-        variants={fadeUpVariants}
-        className="mb-2 text-3xl font-bold text-yellowishWhite md:text-4xl lg:text-5xl"
-      >
-        {card.company}
-      </motion.h3>
+      <h3 className="mb-2 text-3xl font-bold text-yellowishWhite md:text-4xl lg:text-5xl">
+        <HeadlineReveal>{card.company}</HeadlineReveal>
+      </h3>
       <motion.p
         variants={fadeUpVariants}
         className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-lightGray lg:text-base"
@@ -75,7 +72,7 @@ const TechStack = ({ card }: CardProp) => {
           variants={fadeUpVariants}
           className="mb-3 font-semibold uppercase tracking-[0.2em] text-lightGray"
         >
-          {t("techStack")}
+          <HeadlineReveal>{t("techStack")}</HeadlineReveal>
         </motion.p>
 
         <div className="flex flex-wrap gap-2">
@@ -113,6 +110,7 @@ const ExperienceCardItem = ({
     ((index + 1) * layout.step - layout.cardHeight) / layout.height;
   const overlapEnd = ((index + 1) * layout.step) / layout.height;
   const scale = useTransform(progress, [overlapStart, overlapEnd], [1, 0.96]);
+  const tilt = useTransform(progress, [overlapStart, overlapEnd], [0, -8]);
   const dimming = useTransform(progress, [overlapStart, overlapEnd], [0, 0.22]);
   const canRecede = !reducedMotion && index < experienceCards.length - 1;
 
@@ -122,7 +120,12 @@ const ExperienceCardItem = ({
       style={{ "--index": index } as React.CSSProperties}
     >
       <motion.div
-        style={{ scale: canRecede ? scale : 1, transformOrigin: "center top" }}
+        style={{
+          transformPerspective: 1200,
+          rotateX: canRecede ? tilt : 0,
+          scale: canRecede ? scale : 1,
+          transformOrigin: "center top",
+        }}
       >
         <motion.div
           initial={reducedMotion ? false : "hidden"}
@@ -130,7 +133,7 @@ const ExperienceCardItem = ({
           viewport={{ once: true, amount: 0.1 }}
           variants={cardVariants}
           style={{ backgroundColor: card.bg }}
-          className="relative flex h-[540px] flex-col overflow-hidden rounded-lg bg-dark md:h-[600px] md:flex-row"
+          className="relative flex h-[540px] flex-col overflow-hidden rounded-xl border border-white/10 bg-dark shadow-2xl md:h-[600px] md:flex-row"
         >
           <div className="h-full w-full md:w-[55%] lg:w-1/2">
             <CardContent card={card} />
@@ -153,7 +156,8 @@ export const ExperienceSection = () => {
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.experience",
   });
-  const { ref } = useSectionInView(SectionName.Experience);
+  // The stacked cards can span more than three viewport heights.
+  const { ref } = useSectionInView(SectionName.Experience, 0.15);
   const stackRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion() === true;
   const [layout, setLayout] = useState({
@@ -167,6 +171,13 @@ export const ExperienceSection = () => {
     offset: [`start ${layout.stickyTop}px`, `end ${layout.stickyTop}px`],
   });
 
+  const timeline = useTransform(
+    scrollYProgress,
+    [0, Math.max(0.001, (layout.height - layout.cardHeight) / layout.height)],
+    [0, 1],
+  );
+
+  const marker = useTransform(timeline, [0, 1], ["0%", "100%"]);
   useEffect(() => {
     const stack = stackRef.current;
     const firstCard = stack?.firstElementChild;
@@ -195,7 +206,31 @@ export const ExperienceSection = () => {
       <div className="mx-auto mb-8 max-w-7xl px-5 pt-28 md:mb-12 md:px-10 md:pt-52">
         <SectionHeader index="03" title={t("title")} />
       </div>
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1px_minmax(0,1fr)] items-start gap-5 px-5 md:gap-10 md:px-10">
+        <div
+          aria-hidden="true"
+          className="sticky top-[100px] h-[min(540px,65svh)] bg-lightGray/20 lg:top-[120px]"
+        >
+          <motion.div
+            className="h-full origin-top bg-lightGray"
+            style={{ scaleY: reducedMotion ? 1 : timeline }}
+          />
+          {experienceCards.map((card, index) => (
+            <span
+              key={card.id}
+              className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-lightGray bg-lighterdark"
+              style={{
+                top: (index / (experienceCards.length - 1)) * 100 + "%",
+              }}
+            />
+          ))}
+          <motion.span
+            className="absolute left-0"
+            style={{ top: reducedMotion ? "100%" : marker }}
+          >
+            <span className="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellowishWhite" />
+          </motion.span>
+        </div>
         <div ref={stackRef} className="relative flex flex-col gap-6 md:gap-8">
           {experienceCards.map((card, index) => (
             <ExperienceCardItem

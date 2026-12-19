@@ -1,22 +1,20 @@
 import DownloadIcon from "../../components/svg/DownloadIcon";
-import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 export const ButtonResume = () => {
   const { i18n } = useTranslation();
 
-  // todo
-  // Check the current language.
-  const cvPath = i18n.language === "pl" ? "/cv/CV - PL.pdf" : "/cv/CV - PL.pdf";
+  const language = i18n.language.startsWith("pl") ? "PL" : "EN";
   return (
-    <Link
-      className="flex cursor-pointer items-center gap-2 rounded-lg bg-yellowishWhite px-10 py-2 text-xs font-semibold text-darkerDark shadow-lg duration-300 hover:bg-lightGray sm:fixed sm:right-8 sm:px-3 sm:py-[12px]"
-      href={cvPath}
-      target="_blank"
-      rel="noopener noreferrer"
+    <a
+      className="sm:fixed sm:right-8"
+      href={`/cv/CV - ${language}.pdf`}
+      download
+      aria-label={language === "PL" ? "Pobierz CV (PDF)" : "Download CV (PDF)"}
     >
-      CV
-      <DownloadIcon />
-    </Link>
+      <span className="flex items-center gap-2 rounded-lg bg-yellowishWhite px-10 py-2 text-xs font-semibold text-darkerDark shadow-lg hover:bg-lightGray sm:px-3 sm:py-3">
+        CV <DownloadIcon />
+      </span>
+    </a>
   );
 };

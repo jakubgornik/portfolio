@@ -40,11 +40,11 @@ export const LanguageSwitcher = () => {
     <div ref={dropdownRef} className="relative z-50 sm:fixed sm:left-8">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-yellowishWhite px-10 py-2 text-xs font-semibold text-darkerDark shadow-lg duration-300 hover:bg-lightGray sm:px-3 sm:py-[12px]"
+        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-yellowishWhite px-10 py-2 text-xs font-semibold text-darkerDark shadow-lg hover:bg-lightGray sm:px-3 sm:py-[12px]"
       >
         {currentLangLabel}
         <svg
-          className={`h-4 w-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+          className={`h-4 w-4 ${isOpen ? "rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -61,7 +61,7 @@ export const LanguageSwitcher = () => {
         <div className="absolute left-0 mt-1 flex w-full flex-col overflow-hidden rounded-lg bg-yellowishWhite shadow-xl">
           <button
             onClick={() => changeLanguage(nextLangCode)}
-            className="px-4 py-3 text-xs font-semibold text-darkerDark transition-colors hover:bg-lightGray"
+            className="px-4 py-3 text-xs font-semibold text-darkerDark hover:bg-lightGray"
           >
             {nextLangLabel}
           </button>

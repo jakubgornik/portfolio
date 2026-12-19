@@ -1,15 +1,23 @@
-import MailIcon from "@/app/components/svg/MailIcon";
-import { useTranslation } from "react-i18next";
+const email = "jakub.gornikk@outlook.com";
 
-export const ButtonContact = () => {
-  const { t } = useTranslation();
-  return (
-    <a
-      className="mt-4 flex cursor-pointer items-center justify-center gap-3 self-start rounded-[3px] bg-lightGray px-6 py-2 text-sm font-medium shadow-lg duration-300 hover:bg-yellowishWhite mobile-lg:text-[16px]"
-      href="mailto:jakub.gornikk@outlook.com"
-    >
-      {t("actions.sendEmail")}
-      <MailIcon />
-    </a>
-  );
-};
+export const ButtonContact = () => (
+  <a
+    className="email-link inline-block border-b border-current text-yellowishWhite"
+    href={`mailto:${email}`}
+  >
+    <span className="flex items-center gap-3 pb-2">
+      {email}
+      <svg
+        aria-hidden="true"
+        width="1em"
+        height="1em"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      >
+        <path d="M4 20 20 4M4 4h16v16" />
+      </svg>
+    </span>
+  </a>
+);

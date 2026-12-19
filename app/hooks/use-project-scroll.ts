@@ -23,6 +23,10 @@ export const useProjectScroll = (projectCount: number) => {
     offset: ["start start", "end end"],
   });
   const x = useTransform(() => -progress.get() * scrollDistance.get());
+  const position = useTransform(() => {
+    const current = progress.get() * (projectCount - 1);
+    return scrollDistance.get() > 0 ? current : -1;
+  });
   const height = useTransform(scrollDistance, (distance) =>
     distance > 0 ? `calc(100svh + ${distance}px)` : "auto",
   );
@@ -91,6 +95,7 @@ export const useProjectScroll = (projectCount: number) => {
     height,
     x,
     progress,
+    position,
     activeProject,
     scrollToProject,
     handleProjectFocus,

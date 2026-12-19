@@ -1,3 +1,4 @@
+import { PortfolioIntro } from "./components/portfolio-intro";
 import { HomeSection } from "./content/home-section";
 import { AboutMeSection } from "./content/about-section";
 import { TechStackSection } from "./content/techstack-section";
@@ -11,6 +12,7 @@ import { SmoothScroll } from "./content/smooth-scroll";
 export default function Home() {
   return (
     <SmoothScroll>
+      <PortfolioIntro />
       <Navigation />
       <HomeSection />
       <AboutMeSection />

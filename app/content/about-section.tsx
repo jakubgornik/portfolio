@@ -6,23 +6,17 @@ import { useTranslation } from "react-i18next";
 import SectionDescription from "../components/section-description";
 import { useSectionInView } from "../hooks/use-section-in-view";
 import { SectionName } from "../utils/data";
-import useIsWindowWidthLowerThan from "../hooks/use-is-window-width-lower-than";
 import { SectionHeader } from "../components/section-header";
 
 export const AboutMeSection = () => {
   const { ref } = useSectionInView(SectionName.About);
-  const isWindowWidthLower = useIsWindowWidthLowerThan(520);
   const { t } = useTranslation("translation", { keyPrefix: "sections.about" });
 
   return (
     <Container>
       <motion.div
-        initial={{
-          opacity: 0,
-          x: isWindowWidthLower ? 0 : -20,
-          y: isWindowWidthLower ? 20 : 0,
-        }}
-        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        initial={{ opacity: 0.6 }}
+        whileInView={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
         viewport={{ once: true }}
         id="about"

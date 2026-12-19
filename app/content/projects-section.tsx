@@ -38,6 +38,7 @@ export const ProjectsSection = () => {
               {projectsData.map((project, index) => (
                 <ProjectPresentation
                   key={project.id}
+                  position={scroll.position}
                   index={index}
                   img={project.img}
                   alt={project.alt}
@@ -75,7 +76,7 @@ export const ProjectsSection = () => {
                     scroll.activeProject === index ? "step" : undefined
                   }
                   onClick={() => scroll.scrollToProject(index)}
-                  className={`rounded-full border px-4 py-2 text-sm tabular-nums transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lightGray ${
+                  className={`rounded-full border px-4 py-2 text-sm tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lightGray ${
                     scroll.activeProject === index
                       ? "border-lightGray bg-lightGray text-dark"
                       : "border-lightGray/20 hover:border-lightGray hover:text-yellowishWhite"

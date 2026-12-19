@@ -3,52 +3,38 @@
 import { Container } from "@/app/components/container";
 import {
   SectionName,
-  technologiesAndTools,
-  technologiesAndToolsGrouped,
   technologyCategories,
-  TechnologyCategory,
-  TechnologyFilterName,
+  technologiesAndToolsGrouped,
+  type TechnologyCategory,
 } from "../utils/data";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Slider } from "@/app/content/ui/slider";
 import { useTranslation } from "react-i18next";
 import SectionDescription from "../components/section-description";
-import TechnologyCard from "../components/technology-card";
-import useIsWindowWidthLowerThan from "../hooks/use-is-window-width-lower-than";
+import { StackIcon } from "../components/stack-icon";
 import { useSectionInView } from "../hooks/use-section-in-view";
-import { SectionHeader } from "../components/section-header";
+import { HeadlineReveal, SectionHeader } from "../components/section-header";
 import { TechnologyCategoryFilter } from "../components/technology-filter";
-import { useMemo, useState } from "react";
-
-export type TechnologyFilterOption = TechnologyCategory | "all";
+import { useState } from "react";
 
 export const TechStackSection = () => {
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.techStack",
   });
   const { ref } = useSectionInView(SectionName.TechStack);
-  const [activeCategory, setActiveCategory] = useState<TechnologyFilterOption>(
-    TechnologyFilterName.All,
+  const [activeCategory, setActiveCategory] = useState<TechnologyCategory>(
+    technologyCategories[0],
   );
 
-  const visibleTechnologies = useMemo(() => {
-    if (activeCategory === TechnologyFilterName.All)
-      return technologiesAndTools;
-    return technologiesAndToolsGrouped[activeCategory];
-  }, [activeCategory]);
-
-  const isWindowWidthLower = useIsWindowWidthLowerThan(520);
+  const reduced = useReducedMotion();
+  const visibleTechnologies = technologiesAndToolsGrouped[activeCategory];
 
   return (
     <>
       <Container>
         <motion.div
-          initial={{
-            opacity: 0,
-            x: isWindowWidthLower ? 0 : 20,
-            y: isWindowWidthLower ? 20 : 0,
-          }}
-          whileInView={{ opacity: 1, x: 0, y: 0 }}
+          initial={{ opacity: 0.6 }}
+          whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
           id="techstack"
@@ -73,31 +59,53 @@ export const TechStackSection = () => {
           </div>
         </motion.div>
 
-        <div className="flex flex-col items-center gap-6 py-20 md:py-36">
-          <h4 className="flex gap-2 text-[22px] text-yellowishWhite sm:text-[32px]">
-            {t("stackTitle")}
-          </h4>
+        <div className="mx-auto flex max-w-[960px] flex-col items-center gap-6 pb-12 pt-20 md:pb-20 md:pt-36">
+          <h3
+            id="stack-title"
+            className="text-[22px] text-yellowishWhite sm:text-[32px]"
+          >
+            <HeadlineReveal>{t("stackTitle")}</HeadlineReveal>
+          </h3>
           <TechnologyCategoryFilter
-            categories={technologyCategories}
             active={activeCategory}
             onChange={setActiveCategory}
-            labels={{
-              all: t("filters.all"),
-              ...Object.fromEntries(
-                technologyCategories.map((c) => [c, t(`filters.${c}`)]),
-              ),
-            }}
           />
-          ;
-          <ul className="flex flex-wrap justify-center gap-2 md:max-w-[800px]">
-            {visibleTechnologies.map((title, index) => (
-              <TechnologyCard
-                key={`${title}-${index}`}
-                index={index}
-                title={title}
-                variant=""
-              />
-            ))}
+          <ul
+            id="stack-grid"
+            aria-labelledby="stack-title"
+            className="relative mt-5 flex w-full flex-wrap justify-center gap-y-10 sm:mt-8 sm:gap-y-14"
+          >
+            <AnimatePresence mode="popLayout">
+              {visibleTechnologies.map((title, index) => (
+                <motion.li
+                  key={title}
+                  layout={reduced ? false : "position"}
+                  transition={{
+                    layout: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+                  }}
+                  exit={
+                    reduced
+                      ? undefined
+                      : { opacity: 0, transition: { duration: 0.14 } }
+                  }
+                  className="group w-1/2 mobile-lg:w-1/3 sm:w-1/4 md:w-1/5 lg:w-1/6"
+                >
+                  <motion.div
+                    initial={reduced ? false : { opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: reduced ? 0 : 0.4,
+                      delay: reduced ? 0 : (index % 6) * 0.035,
+                    }}
+                    className="flex flex-col items-center gap-3 px-1 text-center text-sm leading-tight text-yellowishWhite sm:text-base"
+                  >
+                    <StackIcon title={title} />
+                    <span>{title}</span>
+                  </motion.div>
+                </motion.li>
+              ))}
+            </AnimatePresence>
           </ul>
         </div>
       </Container>

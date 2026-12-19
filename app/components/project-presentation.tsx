@@ -2,11 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import GithubSecondaryIcon from "./svg/GithubSecondaryIcon";
 import LinkIcon from "./svg/LinkIcon";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { surfaceLight } from "../utils/surface-light";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
 import { StaticImageData } from "next/image";
 import TechnologyCard from "./technology-card";
 
 interface ProjectPresentationProps {
+  position: MotionValue<number>;
   index: number;
   technologies?: string[];
   description?: string[];
@@ -17,6 +25,7 @@ interface ProjectPresentationProps {
 }
 
 export const ProjectPresentation = ({
+  position,
   index,
   technologies,
   description,
@@ -25,28 +34,46 @@ export const ProjectPresentation = ({
   img,
   alt,
 }: ProjectPresentationProps) => {
+  const card = useRef<HTMLLIElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: card,
+    offset: ["start end", "center 62%"],
+  });
+  const angle = useTransform(() => {
+    const horizontal = position.get();
+    const entry = 1 - scrollYProgress.get();
+    // The first slide enters vertically before the gallery starts moving sideways.
+    const distance =
+      horizontal < 0 || (index === 0 && horizontal === 0)
+        ? entry
+        : index - horizontal;
+    return Math.max(-1, Math.min(1, distance)) * 24;
+  });
+
   return (
     <>
       <li
+        ref={card}
+        {...surfaceLight}
         data-project-index={index}
         className="projects-card hidden grid-cols-6 md:grid"
       >
-        <Image
-          src={img}
-          alt={alt}
-          className="projects-preview col-[1/5] row-[1/2] rounded-[3px]"
-        />
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="projects-details col-[3/-1] row-[1/2] pt-8"
+          className="project-scene col-[1/5] row-[1/2] self-center"
+          style={{ rotateY: angle, transformPerspective: 1100 }}
         >
+          <div className="project-browser">
+            <div className="browser-bar" aria-hidden="true">
+              <span>{new URL(siteUrl).hostname}</span>
+            </div>
+            <Image src={img} alt={alt} className="projects-preview" />
+          </div>
+        </motion.div>
+        <div className="projects-details relative z-10 col-[3/-1] row-[1/2] min-w-0 pt-8">
           <div className="projects-copy flex flex-col rounded-[3px] bg-dark p-3 shadow-lg xl:p-6">
-            <span className="projects-title text-[22px] text-lightGray xl:text-[26px]">
+            <h3 className="projects-title text-[22px] text-lightGray xl:text-[26px]">
               {description?.[0]}
-            </span>
+            </h3>
             <span className="projects-subtitle text-[18px] text-yellowishWhite xl:text-[22px]">
               {description?.[1]}
             </span>
@@ -55,7 +82,7 @@ export const ProjectPresentation = ({
             </div>
           </div>
           <div className="flex flex-col gap-4">
-            <ul className="projects-technologies flex justify-end gap-2 pt-3 text-[14px]">
+            <ul className="flex flex-wrap justify-end gap-2 pt-3 text-[14px]">
               {technologies?.map((title, index) => (
                 <TechnologyCard
                   key={index}
@@ -74,25 +101,21 @@ export const ProjectPresentation = ({
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
       </li>
-      <motion.li
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="relative flex md:hidden"
-      >
+      <li className="mobile-project relative flex md:hidden">
         <Image
           src={img}
           alt={alt}
-          objectFit="cover"
-          layout="fill"
+          fill
+          sizes="100vw"
+          style={{ objectFit: "cover" }}
           className="rounded-[3px]"
         />
         <div className="relative z-10 flex w-full flex-col rounded-[3px] bg-dark/70 p-8 shadow-lg backdrop-blur-lg">
-          <span className="text-[22px] font-bold text-lightGray xl:text-[26px]">
+          <h3 className="text-[22px] font-bold text-lightGray xl:text-[26px]">
             {description?.[0]}
-          </span>
+          </h3>
           <span className="text-[18px] font-medium text-yellowishWhite xl:text-[22px]">
             {description?.[1]}
           </span>
@@ -114,21 +137,17 @@ export const ProjectPresentation = ({
               <Link
                 target="_blank"
                 href={githubUrl}
-                className="transition-opacity hover:opacity-80"
+                className="hover:opacity-80"
               >
                 <GithubSecondaryIcon />
               </Link>
-              <Link
-                target="_blank"
-                href={siteUrl}
-                className="transition-opacity hover:opacity-80"
-              >
+              <Link target="_blank" href={siteUrl} className="hover:opacity-80">
                 <LinkIcon />
               </Link>
             </div>
           </div>
         </div>
-      </motion.li>
+      </li>
     </>
   );
 };

@@ -11,8 +11,8 @@
     "sections": {
         "contact": {
             "title": "Contact",
-            "description1": "Feel free to contacts me whether you are looking for a new promising developer for your team, want to stay in contact for future recruitments or just want to leave me a message.",
-            "description2": "Do not hestitate, my inbox is always open. You can send me an email using button below"
+            "lead": "Let’s build",
+            "closing": "something together."
         },
         "home": {
             "greeting": "Hello there, my name is",
@@ -33,7 +33,7 @@
         "about": {
             "title": "Who am I",
             "description1": "Based in Poland software developer, with",
-            "highlight1": "2 years of commercial experience.",
+            "highlight1": "3 years of commercial experience.",
             "description2_part1": "Experienced in building scalable web applications using modern technologies and best practices. Proficient in",
             "highlight2": "React, Next.js, Node.js, Nest.js",
             "description2_part2": "and",
@@ -51,7 +51,6 @@
             },
             "stackTitle": "My technology stack",
             "filters": {
-                "all": "All",
                 "frontend": "Frontend",
                 "backend": "Backend",
                 "testing": "Testing",
