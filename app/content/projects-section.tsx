@@ -7,11 +7,13 @@ import { useTranslation } from "react-i18next";
 import { SectionHeader } from "../components/section-header";
 import { ProjectPresentation } from "../components/project-presentation";
 import { motion } from "framer-motion";
+import { useCardStack } from "../hooks/use-card-stack";
 import { useProjectScroll } from "../hooks/use-project-scroll";
 
 export const ProjectsSection = () => {
   const { ref } = useSectionInView(SectionName.Projects);
   const scroll = useProjectScroll(projectsData.length);
+  const stack = useCardStack(scroll.trackRef);
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.projects",
   });
@@ -21,26 +23,29 @@ export const ProjectsSection = () => {
       <motion.div
         id="projects"
         ref={scroll.sectionRef}
-        className="projects-section relative scroll-mt-28"
+        className="projects-section relative md:scroll-mt-28"
         style={{ height: scroll.height }}
       >
         <div ref={ref} className="projects-sticky">
-          <div className="projects-heading flex w-full justify-end pb-8 pt-28 md:pb-12 md:pt-52">
+          <div className="projects-heading flex w-full pb-4 pt-20 md:justify-end md:pb-12 md:pt-52">
             <SectionHeader index="04" title={t("title")} />
           </div>
-          <div className="projects-viewport">
+          <div className="projects-viewport pt-3 md:pt-0">
             <motion.ul
               ref={scroll.trackRef}
               style={{ x: scroll.x }}
-              className="projects-track flex flex-col gap-24 pt-3 md:gap-12 lg:gap-24 xl:gap-32"
+              className="projects-track relative grid scroll-mt-20 auto-rows-fr grid-cols-1 gap-10 md:flex md:flex-col md:gap-12 md:pt-3 lg:gap-24 xl:gap-32"
               onFocusCapture={scroll.handleProjectFocus}
             >
               {projectsData.map((project, index) => (
                 <ProjectPresentation
                   key={project.id}
                   position={scroll.position}
+                  stack={stack}
                   index={index}
                   img={project.img}
+                  summary={t(`${project.tKey}.summary`)}
+                  demoLabel={t("demo")}
                   alt={project.alt}
                   githubUrl={project.githubUrl}
                   siteUrl={project.siteUrl}

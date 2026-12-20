@@ -58,7 +58,7 @@ export const Slider = () => {
   }, [playbackRate]);
 
   return (
-    <div className="mt-16">
+    <div className="mt-6 md:mt-16">
       <Container>
         <div
           ref={scrollerRef}

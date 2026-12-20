@@ -2,7 +2,11 @@ import Link from "next/link";
 
 const GithubIcon = () => {
   return (
-    <Link target="_blank" href="https://github.com/jakubgornik">
+    <Link
+      aria-label="GitHub"
+      target="_blank"
+      href="https://github.com/jakubgornik"
+    >
       <svg
         className="h-[30px] w-[30px] cursor-pointer fill-lightGray hover:fill-yellowishWhite sm:fixed sm:bottom-[100px] sm:left-[16px] sm:h-[34.4px] sm:w-[34.4px]"
         viewBox="0 0 24 24"

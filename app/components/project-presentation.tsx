@@ -11,9 +11,11 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { StaticImageData } from "next/image";
+import { useStackedCard, type CardStack } from "../hooks/use-card-stack";
 import TechnologyCard from "./technology-card";
 
 interface ProjectPresentationProps {
+  stack: CardStack;
   position: MotionValue<number>;
   index: number;
   technologies?: string[];
@@ -21,10 +23,13 @@ interface ProjectPresentationProps {
   githubUrl: string;
   siteUrl: string;
   img: StaticImageData;
+  summary: string;
+  demoLabel: string;
   alt: string;
 }
 
 export const ProjectPresentation = ({
+  stack,
   position,
   index,
   technologies,
@@ -32,8 +37,11 @@ export const ProjectPresentation = ({
   githubUrl,
   siteUrl,
   img,
+  summary,
+  demoLabel,
   alt,
 }: ProjectPresentationProps) => {
+  const { stickyStyle, transformStyle, opacity } = useStackedCard(stack, index);
   const card = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({
     target: card,
@@ -103,50 +111,62 @@ export const ProjectPresentation = ({
           </div>
         </div>
       </li>
-      <li className="mobile-project relative flex md:hidden">
-        <Image
-          src={img}
-          alt={alt}
-          fill
-          sizes="100vw"
-          style={{ objectFit: "cover" }}
-          className="rounded-[3px]"
-        />
-        <div className="relative z-10 flex w-full flex-col rounded-[3px] bg-dark/70 p-8 shadow-lg backdrop-blur-lg">
-          <h3 className="text-[22px] font-bold text-lightGray xl:text-[26px]">
-            {description?.[0]}
-          </h3>
-          <span className="text-[18px] font-medium text-yellowishWhite xl:text-[22px]">
-            {description?.[1]}
-          </span>
-          <div className="mt-2 max-w-lg text-[14px] text-yellowishWhite/90 xl:text-[16px]">
-            {description?.[2]}
-          </div>
-          <div className="flex flex-col gap-4 pt-4">
-            <ul className="flex flex-wrap gap-2 text-[14px]">
-              {technologies?.map((title, index) => (
-                <TechnologyCard
-                  key={index}
-                  index={index}
-                  title={title}
-                  variant="project"
-                />
-              ))}
-            </ul>
-            <div className="flex gap-2 pt-2">
-              <Link
-                target="_blank"
-                href={githubUrl}
-                className="hover:opacity-80"
-              >
-                <GithubSecondaryIcon />
-              </Link>
-              <Link target="_blank" href={siteUrl} className="hover:opacity-80">
-                <LinkIcon />
-              </Link>
+      <li className="motion-safe:sticky md:hidden" style={stickyStyle}>
+        <motion.div
+          className="mobile-project flex h-full flex-col"
+          style={transformStyle}
+        >
+          <Image
+            src={img}
+            alt={alt}
+            sizes="(max-width: 639px) calc(100vw - 40px), 640px"
+            className="h-auto w-full"
+          />
+          <div className="flex flex-1 flex-col p-5">
+            <h3 className="text-[22px] font-bold text-lightGray xl:text-[26px]">
+              {description?.[0]}
+            </h3>
+            <span className="text-[18px] font-medium text-yellowishWhite xl:text-[22px]">
+              {description?.[1]}
+            </span>
+            <div className="mt-2 leading-relaxed text-yellowishWhite/90">
+              {summary}
+            </div>
+            <div className="mt-auto flex flex-col gap-4 pt-4">
+              <ul className="flex flex-wrap gap-2 text-[14px]">
+                {technologies?.map((title, index) => (
+                  <TechnologyCard
+                    key={index}
+                    index={index}
+                    title={title}
+                    variant="project"
+                  />
+                ))}
+              </ul>
+              <div className="flex gap-5 border-t border-white/10 pt-2 text-lightGray [&_svg]:size-6">
+                <Link
+                  target="_blank"
+                  href={githubUrl}
+                  className="flex min-h-11 items-center gap-2 text-sm font-medium"
+                >
+                  <GithubSecondaryIcon /> GitHub
+                </Link>
+                <Link
+                  target="_blank"
+                  href={siteUrl}
+                  className="flex min-h-11 items-center gap-2 text-sm font-medium"
+                >
+                  <LinkIcon /> {demoLabel}
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-black"
+            style={{ opacity }}
+          />
+        </motion.div>
       </li>
     </>
   );

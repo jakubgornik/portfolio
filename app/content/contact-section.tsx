@@ -15,7 +15,7 @@ export const ContactSection = () => {
 
   return (
     <Container>
-      <section id="contact" ref={ref} className="pb-24 pt-24 md:pb-36 md:pt-36">
+      <section id="contact" ref={ref} className="pb-24 pt-20 md:pb-36 md:pt-36">
         <SectionHeader index="05" title={t("title")} />
         <p className="contact-call my-6 font-semibold text-yellowishWhite md:my-8">
           <HeadlineReveal>

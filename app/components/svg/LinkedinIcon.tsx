@@ -2,7 +2,11 @@ import Link from "next/link";
 
 const LinkedinIcon = () => {
   return (
-    <Link target="_blank" href="https://www.linkedin.com/in/jakub-gornik/">
+    <Link
+      aria-label="LinkedIn"
+      target="_blank"
+      href="https://www.linkedin.com/in/jakub-gornik/"
+    >
       <svg
         className="h-[30px] w-[30px] cursor-pointer fill-lightGray hover:fill-yellowishWhite sm:fixed sm:bottom-[55px] sm:left-[16px] sm:h-[34.4px] sm:w-[34.4px]"
         viewBox="0 0 16 16"

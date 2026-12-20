@@ -15,7 +15,10 @@
             "closing": "something together."
         },
         "home": {
+                "projects": "View projects",
+                "contact": "Contact me",
             "greeting": "Hello there, my name is",
+            "scrollToReveal": "Scroll to reveal",
             "fullName": "Jakub Górnik",
             "occupation": "Fullstack Software Developer"
         },
@@ -60,6 +63,8 @@
             }
         },
         "experience": {
+                "more": "Read more",
+                "less": "Show less",
             "title": "Experience",
             "techStack": "Tech Stack",
             "occupations": {
@@ -67,27 +72,33 @@
                 "fullstack": "Fullstack Developer"
             },
             "gorrion": {
+                    "summary": "I build software for the renewable energy sector, from database integrations to user interfaces.",
                 "timeRange": "Jul 2024 - Present",
                 "description": "As a Fullstack Developer, I am developing a SaaS application for the renewable energy sector. I am actively involved in the entire software lifecycle—from system design and maintenance to implementing new features across both the frontend and backend—ensuring high code quality, performance, and scalability. My responsibilities include integrating with a central European database and applying Domain-Driven Design (DDD) to model complex business logic. I maintain rigorous standards by writing unit, integration, and E2E tests, alongside conducting regular code reviews. Working in an Agile environment and actively participating in backlog refinements, I have a direct impact on the technical execution of the product's vision."
             },
             "euvic": {
+                    "summary": "I built web interfaces, integrated libraries and optimized application performance.",
                 "timeRange": "May 2024 - Jun 2024 | Jun 2023 - Jul 2023",
                 "description": "I contributed to various web projects, focusing on developing intuitive user interfaces and implementing robust application logic. My role involved integrating external libraries, building new features, and deploying scalable solutions. I collaborated closely with the development team to deliver high-quality products while continuously optimizing code for maximum performance."
             },
             "webo": {
+                    "summary": "I turned design mockups into a single-page app with custom UI components.",
                 "timeRange": "Jun 2022 - Jul 2022",
                 "description": "I developed a modern Single Page Application (SPA) based on comprehensive visual designs, implementing features with high precision and an uncompromising attention to detail. I built dynamic UI components from scratch and collaborated closely with the team to refine and perfect the final user experience."
             }
         },
         "projects": {
+                "demo": "Live demo",
             "title": "Projects",
             "viewProject": "View {{project}}",
             "logi": {
+                    "summary": "Manage suppliers, contracts, inventory and sales in one place.",
                 "title": "Logi",
                 "subtitle": "Logistics management system",
                 "description": "A comprehensive web application designed to support the full operational flow of procurement and sales. It streamlines routine processes by enabling users to add suppliers, create contracts, track inventory changes, link customers, and log transactions, providing a clear and actionable overview of company operations."
             },
             "timeworth": {
+                    "summary": "Teams can log hours, approve timesheets and generate reports.",
                 "title": "Timeworth",
                 "subtitle": "Team time tracking and management platform",
                 "description": "A robust time-tracking web application designed to help teams efficiently log work hours, manage entries, and generate detailed reports. The platform features secure authentication with seamless token refresh and offers distinct, role-based workflows for managers and employees. By intelligently linking organizations, users, and time logs, the system streamlines approval processes and operational reporting. It also includes bulk data import/export capabilities and a fully responsive interface built with complex, reusable UI components."

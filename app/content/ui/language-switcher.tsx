@@ -39,8 +39,9 @@ export const LanguageSwitcher = () => {
   return (
     <div ref={dropdownRef} className="relative z-50 sm:fixed sm:left-8">
       <button
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-yellowishWhite px-10 py-2 text-xs font-semibold text-darkerDark shadow-lg hover:bg-lightGray sm:px-3 sm:py-[12px]"
+        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-yellowishWhite px-3 py-2 text-xs font-semibold text-darkerDark shadow-lg hover:bg-lightGray sm:min-h-0 sm:px-3 sm:py-[12px]"
       >
         {currentLangLabel}
         <svg

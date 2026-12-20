@@ -9,7 +9,10 @@
             "closing": "coś razem."
         },
         "home": {
+                "projects": "Projekty",
+                "contact": "Kontakt",
             "greeting": "Cześć, mam na imię",
+            "scrollToReveal": "Przewiń, aby odkryć",
             "fullName": "Jakub Górnik",
             "occupation": "Fullstack Software Developer"
         },
@@ -54,6 +57,8 @@
             }
         },
         "experience": {
+                "more": "Czytaj więcej",
+                "less": "Pokaż mniej",
             "title": "Doświadczenie",
             "techStack": "Tech Stack",
             "occupations": {
@@ -61,27 +66,33 @@
                 "fullstack": "Fullstack Developer"
             },
             "gorrion": {
+                    "summary": "Tworzę oprogramowanie dla branży energii odnawialnej, od integracji z bazami danych po interfejsy użytkownika.",
                 "timeRange": "Lipiec 2024 - Obecnie",
                 "description": "Jako Fullstack Developer zajmuję się rozwijaniem aplikacji SaaS z branży odnawialnych źródeł energii. Biorę udział w każdym etapie prac: od projektowania, przez utrzymanie, aż po wdrażanie nowych funkcjonalności zarówno na frontendzie, jak i backendzie, dbając o jakość kodu, wydajność i skalowalność systemu. Biorę udział w integracji z europejską bazą danych. Dbając o najwyższe standardy, wykorzystuję podejście DDD do modelowania złożonej logiki biznesowej. Pisze testy jednostkowe, integracyjne, a także E2E  oraz regularnie przeprowadzam code review. Dzięki pracy w Agile oraz aktywnemu udziałowi w refinementach mam bezpośredni wpływ na to, jak technicznie realizujemy wizję całego produktu."
             },
             "euvic": {
+                    "summary": "Tworzyłem interfejsy aplikacji webowych, integrowałem biblioteki i optymalizowałem wydajność.",
                 "timeRange": "Maj 2024 - Czerwiec 2024 | Czerwiec 2023 - Lipiec 2023",
                 "description": "Praca przy projektach webowych: rozwijałem interfejs użytkownika, implementowałem logikę aplikacji, integrowałem z zewnętrznymi bibliotekami i tworzyłem nowe funkcjonalności. Odpowiadałem za wdrażanie rozwiązań, współpracę z zespołem i optymalizację kodu."
             },
             "webo": {
+                    "summary": "Na podstawie makiet stworzyłem aplikację SPA z własnymi komponentami interfejsu.",
                 "timeRange": "Czerwiec 2022 - Lipiec 2022",
                 "description": "Rozwijałem single-page application w oparciu o gotowy projekt wizualny, implementując funkcjonalności z dużą dokładnością  i  pełną dbałością o każdy szczegół. Tworzyłem nowe elementy interfejsu oraz współpracowałem z zespołem przy dopracowywaniu rozwiązań."
             }
         },
         "projects": {
+                "demo": "Demo",
             "title": "Projekty",
             "viewProject": "Zobacz {{project}}",
             "logi": {
+                    "summary": "Zarządzaj dostawcami, umowami, stanem magazynowym i sprzedażą w jednym miejscu.",
                 "title": "Logi",
                 "subtitle": "System zarządzania logistyką",
                 "description": "Rozbudowana aplikacja webowa wspierająca pełny proces operacyjny związany z zakupami i sprzedażą. Usprawnia codzienną pracę, umożliwiając dodawanie dostawców, tworzenie kontraktów, śledzenie zmian w magazynie, powiązywanie klientów oraz rejestrowanie transakcji. Dzięki temu zapewnia przejrzysty i użyteczny wgląd w bieżące operacje firmy."
             },
             "timeworth": {
+                    "summary": "Zespoły mogą rejestrować godziny pracy, zatwierdzać ewidencję czasu i generować raporty.",
                 "title": "Timeworth",
                 "subtitle": "Platforma do ewidencji i zarządzania czasem pracy zespołu",
                 "description": "Zaawansowana aplikacja webowa do rejestrowania czasu pracy zespołów. Umożliwia wygodne logowanie godzin, zarządzanie wpisami oraz generowanie szczegółowych raportów. System oferuje bezpieczne uwierzytelnianie z automatycznym odświeżaniem tokenów oraz różne ścieżki pracy w zależności od roli użytkownika (manager lub pracownik). Dzięki powiązaniu organizacji, użytkowników i wpisów czasu pracy usprawnia proces zatwierdzania oraz raportowania. Aplikacja wspiera również import i eksport danych w większych partiach oraz posiada w pełni responsywny interfejs oparty na złożonych, wielokrotnego użytku komponentach UI."

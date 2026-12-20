@@ -18,7 +18,7 @@ export const HomeSection = () => {
         id="home"
         ref={ref}
         aria-labelledby="hero-name"
-        className="flex items-center pb-28 pt-36 md:pb-44 md:pt-64"
+        className="flex items-center pb-20 pt-32 md:pb-44 md:pt-64"
       >
         <div className="flex min-w-0 flex-col items-start">
           <p className="hero-greeting text-lightGray">{t("greeting")}</p>
@@ -43,6 +43,23 @@ export const HomeSection = () => {
               ))}
           </h1>
           <p className="hero-role text-lightGray">{t("occupation")}</p>
+          <div className="mt-7 flex flex-wrap gap-3 text-sm font-semibold md:hidden">
+            <a
+              href="#projects"
+              className="flex min-h-12 items-center rounded-lg bg-yellowishWhite px-4 text-lighterdark"
+            >
+              {t("projects")}{" "}
+              <span aria-hidden="true" className="ml-2">
+                ↓
+              </span>
+            </a>
+            <a
+              href="#contact"
+              className="flex min-h-12 items-center rounded-lg border border-lightGray/50 px-4 text-yellowishWhite"
+            >
+              {t("contact")}
+            </a>
+          </div>
         </div>
       </section>
     </Container>

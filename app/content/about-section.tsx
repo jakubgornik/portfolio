@@ -21,7 +21,7 @@ export const AboutMeSection = () => {
         viewport={{ once: true }}
         id="about"
         ref={ref}
-        className="flex flex-col gap-3"
+        className="flex scroll-mt-20 flex-col gap-3 md:scroll-mt-0"
       >
         <SectionHeader index={"01"} title={t("title")} />
         <SectionDescription>

@@ -14,12 +14,14 @@ export default function Home() {
     <SmoothScroll>
       <PortfolioIntro />
       <Navigation />
-      <HomeSection />
-      <AboutMeSection />
-      <TechStackSection />
-      <ExperienceSection />
-      <ProjectsSection />
-      <ContactSection />
+      <main>
+        <HomeSection />
+        <AboutMeSection />
+        <TechStackSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <ContactSection />
+      </main>
       <SocialLinks />
     </SmoothScroll>
   );

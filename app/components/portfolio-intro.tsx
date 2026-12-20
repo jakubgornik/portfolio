@@ -55,6 +55,22 @@ export function PortfolioIntro() {
         <p className="intro-label">Portfolio</p>
         <p className="intro-role text-lightGray">{t("occupation")}</p>
       </div>
+      <p className="intro-scroll flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-lightGray">
+        <svg
+          width="26"
+          height="38"
+          viewBox="0 0 26 38"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="1" y="1" width="24" height="36" rx="12" opacity="0.55" />
+          <path d="M13 11v13m-5-5 5 5 5-5" strokeWidth="1.5" />
+        </svg>
+        {t("scrollToReveal")}
+      </p>
     </div>
   );
 }

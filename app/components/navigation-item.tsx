@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { SectionNames } from "../utils/data";
 import { useTranslation } from "react-i18next";
 import { useActiveSectionContext } from "../context/active-section-context";
@@ -16,25 +16,26 @@ export const NavigationItem = ({
   navigationElement: { name: SectionNames; id: string; tKey: string };
   variant: string;
   index?: number;
-  closeMobileMenu?: () => void;
+  closeMobileMenu?: React.MouseEventHandler<HTMLAnchorElement>;
 }) => {
   const { activeSection, setActiveSection, setTimeOfLastClick } =
     useActiveSectionContext();
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.navigation",
   });
+  const reduced = useReducedMotion();
   const lenis = useLenis();
   const label = t(`links.${navigationElement.tKey}`);
 
   const handleScrollToSection = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (lenis) {
+    if (variant === "desktop" && lenis) {
+      e.preventDefault();
       lenis.scrollTo(navigationElement.id);
     }
     setActiveSection(navigationElement.name);
     setTimeOfLastClick(Date.now());
 
-    if (closeMobileMenu) closeMobileMenu();
+    closeMobileMenu?.(e);
   };
 
   return (
@@ -65,12 +66,30 @@ export const NavigationItem = ({
           </Link>
         </motion.li>
       ) : (
-        <li className="w-[120px] px-3 text-yellowishWhite hover:text-lightGray">
-          <Link href={navigationElement.id} onClick={handleScrollToSection}>
-            <span className="pr-1 text-lightGray ">{index}.</span>
+        <motion.li
+          variants={
+            reduced
+              ? undefined
+              : {
+                  closed: { opacity: 0, x: 12, transition: { duration: 0.15 } },
+                  open: {
+                    opacity: 1,
+                    x: 0,
+                    transition: { duration: 0.25, ease: "easeOut" },
+                  },
+                }
+          }
+          className="border-b border-white/10 text-yellowishWhite"
+        >
+          <Link
+            className="flex min-h-14 items-center gap-4 text-xl"
+            href={navigationElement.id}
+            onClick={handleScrollToSection}
+          >
+            <span className="text-sm text-lightGray">0{index}.</span>
             {label}
           </Link>
-        </li>
+        </motion.li>
       )}
     </>
   );

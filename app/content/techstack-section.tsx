@@ -7,11 +7,12 @@ import {
   technologiesAndToolsGrouped,
   type TechnologyCategory,
 } from "../utils/data";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Slider } from "@/app/content/ui/slider";
 import { useTranslation } from "react-i18next";
 import SectionDescription from "../components/section-description";
 import { StackIcon } from "../components/stack-icon";
+import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 import { useSectionInView } from "../hooks/use-section-in-view";
 import { HeadlineReveal, SectionHeader } from "../components/section-header";
 import { TechnologyCategoryFilter } from "../components/technology-filter";
@@ -26,7 +27,7 @@ export const TechStackSection = () => {
     technologyCategories[0],
   );
 
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const visibleTechnologies = technologiesAndToolsGrouped[activeCategory];
 
   return (
@@ -39,10 +40,10 @@ export const TechStackSection = () => {
           viewport={{ once: true }}
           id="techstack"
           ref={ref}
-          className="flex flex-col items-end pt-28 md:pt-52"
+          className="flex flex-col pt-20 md:items-end md:pt-52"
         >
           <div className="flex flex-col justify-start gap-3">
-            <div className="self-end">
+            <div className="md:self-end">
               <SectionHeader index={"02"} title={t("title")} />
             </div>
             <SectionDescription>
@@ -59,7 +60,7 @@ export const TechStackSection = () => {
           </div>
         </motion.div>
 
-        <div className="mx-auto flex max-w-[960px] flex-col items-center gap-6 pb-12 pt-20 md:pb-20 md:pt-36">
+        <div className="mx-auto flex max-w-[960px] flex-col items-center gap-6 pb-4 pt-10 md:pb-20 md:pt-36">
           <h3
             id="stack-title"
             className="text-[22px] text-yellowishWhite sm:text-[32px]"
