@@ -13,11 +13,19 @@ export const resources = {
   },
 };
 
+export const languageDetector = new LanguageDetector();
+
 i18n
-  .use(LanguageDetector)
+  .use(languageDetector)
   .use(initReactI18next)
   .init({
     resources,
+    // Hydrate in English without overwriting the visitor's saved language.
+    lng: "en",
+    detection: {
+      caches: [],
+      convertDetectedLanguage: (locale) => locale.split(/[-_]/)[0].toLowerCase(),
+    },
     fallbackLng: "en",
     supportedLngs: ["en", "pl"],
     interpolation: {
