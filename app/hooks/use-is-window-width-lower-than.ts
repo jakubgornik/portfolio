@@ -18,6 +18,6 @@ export default function useIsWindowWidthLowerThan(isLowerThan: number) {
     return () => {
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [isLowerThan]);
   return isWindowWidthLower;
 }

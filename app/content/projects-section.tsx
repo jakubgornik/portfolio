@@ -12,8 +12,18 @@ import { useProjectScroll } from "../hooks/use-project-scroll";
 
 export const ProjectsSection = () => {
   const { ref } = useSectionInView(SectionName.Projects);
-  const scroll = useProjectScroll(projectsData.length);
-  const stack = useCardStack(scroll.trackRef);
+  const {
+    sectionRef,
+    trackRef,
+    height,
+    x,
+    handleProjectFocus,
+    position,
+    progress,
+    activeProject,
+    scrollToProject,
+  } = useProjectScroll(projectsData.length);
+  const stack = useCardStack(trackRef);
   const { t } = useTranslation("translation", {
     keyPrefix: "sections.projects",
   });
@@ -22,9 +32,9 @@ export const ProjectsSection = () => {
     <Container>
       <motion.div
         id="projects"
-        ref={scroll.sectionRef}
+        ref={sectionRef}
         className="projects-section relative md:scroll-mt-28"
-        style={{ height: scroll.height }}
+        style={{ height }}
       >
         <div ref={ref} className="projects-sticky">
           <div className="projects-heading flex w-full pb-4 pt-20 md:justify-end md:pb-12 md:pt-52">
@@ -32,15 +42,15 @@ export const ProjectsSection = () => {
           </div>
           <div className="projects-viewport pt-3 md:pt-0">
             <motion.ul
-              ref={scroll.trackRef}
-              style={{ x: scroll.x }}
+              ref={trackRef}
+              style={{ x }}
               className="projects-track relative grid scroll-mt-20 auto-rows-fr grid-cols-1 gap-10 md:flex md:flex-col md:gap-12 md:pt-3 lg:gap-24 xl:gap-32"
-              onFocusCapture={scroll.handleProjectFocus}
+              onFocusCapture={handleProjectFocus}
             >
               {projectsData.map((project, index) => (
                 <ProjectPresentation
                   key={project.id}
-                  position={scroll.position}
+                  position={position}
                   stack={stack}
                   index={index}
                   img={project.img}
@@ -66,7 +76,7 @@ export const ProjectsSection = () => {
             >
               <motion.div
                 className="h-full origin-left bg-lightGray"
-                style={{ scaleX: scroll.progress }}
+                style={{ scaleX: progress }}
               />
             </div>
             <div className="flex gap-2">
@@ -78,11 +88,11 @@ export const ProjectsSection = () => {
                     project: t(`${project.tKey}.title`),
                   })}
                   aria-current={
-                    scroll.activeProject === index ? "step" : undefined
+                    activeProject === index ? "step" : undefined
                   }
-                  onClick={() => scroll.scrollToProject(index)}
+                  onClick={() => scrollToProject(index)}
                   className={`rounded-full border px-4 py-2 text-sm tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lightGray ${
-                    scroll.activeProject === index
+                    activeProject === index
                       ? "border-lightGray bg-lightGray text-dark"
                       : "border-lightGray/20 hover:border-lightGray hover:text-yellowishWhite"
                   }`}

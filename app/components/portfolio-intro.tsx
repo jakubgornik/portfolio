@@ -14,8 +14,8 @@ export function PortfolioIntro() {
       location.hash ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      setPhase("done");
-      return;
+      const frame = requestAnimationFrame(() => setPhase("done"));
+      return () => cancelAnimationFrame(frame);
     }
     if (phase === "leaving") {
       const fallback = window.setTimeout(() => setPhase("done"), 1150);
