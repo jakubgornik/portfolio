@@ -1,3 +1,5 @@
+import type { Variants } from "framer-motion";
+
 export const staggeredAnimationVariant = {
   initial: {
     opacity: 0,
@@ -14,7 +16,7 @@ export const staggeredAnimationVariant = {
   },
 };
 
-export const cardVariants = {
+export const cardVariants: Variants = {
   hidden: { y: 60, opacity: 0 },
   visible: {
     y: 0,
@@ -23,7 +25,7 @@ export const cardVariants = {
   },
 };
 
-export const fadeUpVariants = {
+export const fadeUpVariants: Variants = {
   hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,

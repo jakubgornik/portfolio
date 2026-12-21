@@ -2,7 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { useScroll, useTransform } from "framer-motion";
 import { usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
-export function useCardStack(stackRef: RefObject<HTMLElement>) {
+export function useCardStack(stackRef: RefObject<HTMLElement | null>) {
   const reducedMotion = usePrefersReducedMotion();
   const [layout, setLayout] = useState({
     height: 1,
