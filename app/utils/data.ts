@@ -140,7 +140,7 @@ export const projectsData = [
     img: imageP1,
     alt: "Timeworth site image",
     githubUrl: "https://github.com/jakubgornik/timeworth",
-    siteUrl: "https://www.timeworth.site/",
+    siteUrl: "https://www.timeworth.online/",
     technologies: timeworthProjectStack,
     tKey: "timeworth",
   },
