@@ -33,15 +33,25 @@ const MobileExperience = ({ card }: CardProp) => {
   });
   const [expanded, setExpanded] = useState(false);
   return (
-    <article className="flex min-h-[min(42svh,360px)] scroll-mt-20 flex-col justify-center p-5 text-yellowishWhite md:hidden">
+    <article className="flex scroll-mt-20 flex-col p-5 text-yellowishWhite md:hidden">
       <p className="text-sm text-lightGray">{t(`${card.tKey}.timeRange`)}</p>
       <h3 className="mt-2 text-2xl font-semibold">{card.company}</h3>
       <p className="text-sm font-medium uppercase tracking-wider text-lightGray">
         {t(card.roleKey)}
       </p>
-      <p id={`job-${card.id}`} className="mt-3 leading-relaxed">
-        {t(`${card.tKey}.${expanded ? "description" : "summary"}`)}
-      </p>
+      <div id={`job-${card.id}`} className="mt-3 leading-relaxed">
+        {(["summary", "description"] as const).map((part) => (
+          <div
+            key={part}
+            aria-hidden={expanded !== (part === "description")}
+            className="experience-copy"
+          >
+            <p className="min-h-0 overflow-hidden">
+              {t(`${card.tKey}.${part}`)}
+            </p>
+          </div>
+        ))}
+      </div>
       <button
         className="mt-1 flex min-h-11 items-center gap-2 font-medium text-lightGray"
         aria-expanded={expanded}
@@ -55,7 +65,15 @@ const MobileExperience = ({ card }: CardProp) => {
         }}
       >
         {t(expanded ? "less" : "more")}{" "}
-        <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        <span
+          aria-hidden="true"
+          className="relative grid size-3 place-items-center"
+        >
+          <span className="h-0.5 w-3 bg-current" />
+          <span
+            className={`absolute h-0.5 w-3 bg-current motion-safe:transition-transform motion-safe:duration-300 ${expanded ? "rotate-0" : "rotate-90"}`}
+          />
+        </span>
       </button>
     </article>
   );

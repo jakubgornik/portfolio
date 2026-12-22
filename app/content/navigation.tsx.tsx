@@ -6,7 +6,6 @@ import { motion, useScroll, useReducedMotion } from "framer-motion";
 import GithubIcon from "../components/svg/GithubIcon";
 import LinkedinIcon from "../components/svg/LinkedinIcon";
 import { LanguageSwitcher } from "./ui/language-switcher";
-import { ButtonResume } from "./ui/resume-button";
 import { HamburgerMenu } from "./ui/hamburger-menu";
 import { useTranslation } from "react-i18next";
 import { NavigationItem } from "../components/navigation-item";
@@ -74,9 +73,8 @@ export const Navigation = () => {
 
   return (
     <>
-      <nav className="fixed z-[999] mt-8 hidden w-full items-center justify-center font-semibold sm:flex">
-        <LanguageSwitcher />
-        <ul className="flex h-12 items-center justify-around rounded-xl bg-dark/60 px-2 text-[14px] shadow-lg backdrop-blur-lg lg:h-16">
+      <nav className="fixed z-[999] mt-8 hidden w-full items-center justify-between px-4 text-[14px] font-semibold sm:flex md:justify-center md:px-8">
+        <ul className="flex h-12 items-center justify-around rounded-xl bg-dark/60 px-2 shadow-lg backdrop-blur-lg lg:h-16">
           {navigationLinks.map((el) => (
             <NavigationItem
               variant="desktop"
@@ -85,10 +83,12 @@ export const Navigation = () => {
             />
           ))}
         </ul>
-        <ButtonResume />
+        <div className="md:absolute md:right-8">
+          <LanguageSwitcher />
+        </div>
       </nav>
       <nav className="fixed inset-x-0 top-0 z-[999] sm:hidden">
-        <div className="relative z-10 flex h-16 items-center gap-4 border-b border-dark bg-lighterdark px-5">
+        <div className="relative z-10 flex h-16 items-center gap-4 border-b border-dark bg-lighterdark px-5 text-[14px] font-semibold">
           <a
             href="#home"
             onClick={isMobileMenuActive ? navigateAfterClose : undefined}
@@ -152,12 +152,9 @@ export const Navigation = () => {
                 />
               ))}
             </motion.ul>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-              <ButtonResume />
-              <div className="flex [&_a]:grid [&_a]:size-11 [&_a]:place-items-center">
-                <GithubIcon />
-                <LinkedinIcon />
-              </div>
+            <div className="mt-8 flex [&_a]:grid [&_a]:size-11 [&_a]:place-items-center">
+              <GithubIcon />
+              <LinkedinIcon />
             </div>
           </div>
         </div>

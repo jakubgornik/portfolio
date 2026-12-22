@@ -9,14 +9,25 @@
         "sendEmail": "Send email"
     },
     "sections": {
+        "cv": {
+            "title": "My CV",
+            "out": "Zoom out",
+            "in": "Zoom in",
+            "fit": "Fit page",
+            "wheelHint": "Hold Shift and scroll to zoom. Drag to move the CV.",
+            "hint": "Zoom in to read, then drag to move.",
+            "open": "Open PDF",
+            "download": "Download PDF"
+        },
         "contact": {
+            "backToTop": "Back to top",
             "title": "Contact",
-            "lead": "Let’s build",
-            "closing": "something together."
+            "lead": "Looking for a developer?",
+            "closing": "Get in touch."
         },
         "home": {
-                "projects": "View projects",
-                "contact": "Contact me",
+            "cvQuestion": "Want to see if I’m a good fit for your team?",
+            "viewCv": "View my CV",
             "greeting": "Hello there, my name is",
             "scrollToReveal": "Scroll to reveal",
             "fullName": "Jakub Górnik",
@@ -72,17 +83,17 @@
                 "fullstack": "Fullstack Developer"
             },
             "gorrion": {
-                    "summary": "I build software for the renewable energy sector, from database integrations to user interfaces.",
+                    "summary": "I build a SaaS platform for the renewable energy sector. I develop user interfaces, integrate data from a European database and write automated tests.",
                 "timeRange": "Jul 2024 - Present",
                 "description": "As a Fullstack Developer, I am developing a SaaS application for the renewable energy sector. I am actively involved in the entire software lifecycle—from system design and maintenance to implementing new features across both the frontend and backend—ensuring high code quality, performance, and scalability. My responsibilities include integrating with a central European database and applying Domain-Driven Design (DDD) to model complex business logic. I maintain rigorous standards by writing unit, integration, and E2E tests, alongside conducting regular code reviews. Working in an Agile environment and actively participating in backlog refinements, I have a direct impact on the technical execution of the product's vision."
             },
             "euvic": {
-                    "summary": "I built web interfaces, integrated libraries and optimized application performance.",
+                    "summary": "I built new features for several web applications. I worked on user interfaces, integrated third-party libraries and improved performance.",
                 "timeRange": "May 2024 - Jun 2024 | Jun 2023 - Jul 2023",
                 "description": "I contributed to various web projects, focusing on developing intuitive user interfaces and implementing robust application logic. My role involved integrating external libraries, building new features, and deploying scalable solutions. I collaborated closely with the development team to deliver high-quality products while continuously optimizing code for maximum performance."
             },
             "webo": {
-                    "summary": "I turned design mockups into a single-page app with custom UI components.",
+                    "summary": "I turned design mockups into a single-page app. I built custom UI components from scratch and refined them with the team.",
                 "timeRange": "Jun 2022 - Jul 2022",
                 "description": "I developed a modern Single Page Application (SPA) based on comprehensive visual designs, implementing features with high precision and an uncompromising attention to detail. I built dynamic UI components from scratch and collaborated closely with the team to refine and perfect the final user experience."
             }

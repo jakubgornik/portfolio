@@ -331,6 +331,28 @@ html.lenis body {
   }
 }
 
+.experience-copy {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.experience-copy[aria-hidden="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .experience-copy {
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 200ms ease 90ms;
+  }
+
+  .experience-copy[aria-hidden="true"] {
+    transition-delay: 0s;
+  }
+}
+
 .contact-call {
   font-size: clamp(1.75rem, 3.6vw, 3rem);
   line-height: 1.14;
@@ -565,5 +587,57 @@ html.lenis body {
 
   .mobile-menu[data-open="true"] #aside-menu {
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.contact-footer {
+  position: relative;
+  overflow: clip;
+  background:
+    linear-gradient(to bottom, #141414, transparent 32%),
+    radial-gradient(ellipse at 78% 48%, #18181866, transparent 60%),
+    linear-gradient(155deg, #141414, #090909);
+}
+
+/* Blend the moving edge of the page into the pinned footer. */
+#contact {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#contact::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(9svh, 80px);
+  background: linear-gradient(#141414, #141414b3 30%, transparent);
+}
+
+.footer-waves {
+  position: absolute;
+  pointer-events: none;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  color: #aab2d14d;
+  mask-image: linear-gradient(90deg, #0004, #0003 24%, black 43%),
+    linear-gradient(transparent, black 10%, black 83%, transparent);
+  mask-composite: intersect;
+}
+
+@media (max-width: 767px) {
+  .footer-waves {
+    opacity: 0.72;
+    mask-image: linear-gradient(90deg, #0002, #0004 45%, black),
+      linear-gradient(transparent, black 10%, black 79%, transparent);
+  }
+}
+
+@media (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .contact-footer:not(:has(:focus-visible)) {
+    position: sticky;
+    bottom: 0;
   }
 }

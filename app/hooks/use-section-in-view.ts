@@ -17,5 +17,6 @@ export function useSectionInView(sectionName: SectionNames, threshold = 0.4) {
 
   return {
     ref,
+    inView,
   };
 }

@@ -1,73 +1,33 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 export const LanguageSwitcher = () => {
   const { i18n } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [isOpen]);
-
-  const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
-    setIsOpen(false);
-  };
-
-  const isPolish = i18n.language.startsWith("pl");
-  const currentLangLabel = isPolish ? "PL" : "ENG";
-  const nextLangCode = isPolish ? "en" : "pl";
-  const nextLangLabel = isPolish ? "ENG" : "PL";
+  const current = i18n.language.startsWith("pl") ? "pl" : "en";
 
   return (
-    <div ref={dropdownRef} className="relative z-50 sm:fixed sm:left-8">
-      <button
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-yellowishWhite px-3 py-2 text-xs font-semibold text-darkerDark shadow-lg hover:bg-lightGray sm:min-h-0 sm:px-3 sm:py-[12px]"
-      >
-        {currentLangLabel}
-        <svg
-          className={`h-4 w-4 ${isOpen ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+    <div
+      role="group"
+      aria-label={current === "pl" ? "Język" : "Language"}
+      className="relative flex h-12 items-center rounded-xl bg-dark/60 px-1 shadow-lg backdrop-blur-lg lg:h-16 lg:px-2"
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-y-1 left-1 w-11 rounded-[5px] bg-lightGray transition-transform duration-300 motion-reduce:transition-none lg:inset-y-2 lg:left-2 ${current === "pl" ? "translate-x-full" : ""}`}
+      />
+      {(["en", "pl"] as const).map((lang) => (
+        <button
+          key={lang}
+          lang={lang}
+          aria-label={lang === "pl" ? "Polski" : "English"}
+          aria-pressed={lang === current}
+          onClick={() => i18n.changeLanguage(lang)}
+          className="relative h-full w-11 text-yellowishWhite transition-colors hover:text-white aria-pressed:text-dark"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </button>
-      {isOpen && (
-        <div className="absolute left-0 mt-1 flex w-full flex-col overflow-hidden rounded-lg bg-yellowishWhite shadow-xl">
-          <button
-            onClick={() => changeLanguage(nextLangCode)}
-            className="px-4 py-3 text-xs font-semibold text-darkerDark hover:bg-lightGray"
-          >
-            {nextLangLabel}
-          </button>
-        </div>
-      )}
+          {lang.toUpperCase()}
+        </button>
+      ))}
     </div>
   );
 };
